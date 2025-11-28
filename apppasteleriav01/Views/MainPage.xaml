@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="apppasteleriav01.Views.MainPage"
+             Title="Catálogo - Productos">
+    
+    <VerticalStackLayout Padding="12" Spacing="12">
+        <Label Text="Catálogo de Productos" FontAttributes="Bold" FontSize="18" />
+
+        <ActivityIndicator x:Name="LoadingIndicator" IsVisible="False" IsRunning="False" />
+
+        <Label x:Name="ErrorLabel" TextColor="Tomato" IsVisible="False" />
+
+        <CollectionView x:Name="ProductsCollection" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,6" Padding="8" HasShadow="True">
+                        <HorizontalStackLayout Spacing="10">
+                            <Image Source="{Binding Imagen}" WidthRequest="80" HeightRequest="60" Aspect="AspectFill" />
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Nombre}" FontAttributes="Bold" />
+                                <Label Text="{Binding DescripcionCorta}" LineBreakMode="TailTruncation" MaxLines="2" FontSize="12" />
+                                <Label Text="{Binding PrecioFormateado}" TextColor="DarkOrange" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        
+    </VerticalStackLayout>
+    
+</ContentPage>
